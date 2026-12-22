@@ -49,6 +49,13 @@ def validate(text):
         problems.append("line must not contain control characters")
     if text and text[-1] not in ".!?":
         problems.append("line must end with sentence punctuation")
+    if text.count('"') % 2:
+        problems.append("quoted reply must have balanced double quotes")
+    # One sentence: the only internal full stop allowed is the "Dr."
+    # abbreviation, so strip it before counting sentence terminators.
+    body = text.replace("Dr. ", "Dr ")
+    if sum(body.count(mark) for mark in ".!?") != 1:
+        problems.append("line must be exactly one sentence")
     return problems
 
 
